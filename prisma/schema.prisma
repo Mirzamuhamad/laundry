@@ -1,0 +1,162 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlserver"
+  url      = env("DATABASE_URL")
+}
+
+model Customer {
+  id        String         @id @default(cuid())
+  name      String
+  phone     String
+  address   String
+  tag       String
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+  orders    LaundryOrder[]
+
+  @@index([name])
+}
+
+model Product {
+  id         String      @id @default(cuid())
+  name       String
+  type       String
+  price      Int
+  unitLabel  String
+  imageUrl   String?
+  turnaround String
+  isActive   Boolean     @default(true)
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+  orderItems OrderItem[]
+
+  @@index([name])
+  @@index([type])
+}
+
+model ServiceOption {
+  id          String   @id
+  label       String
+  turnaround  String
+  multiplier  Float
+  accent      String
+  sortOrder   Int      @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model AppUser {
+  id         String             @id @default(cuid())
+  username   String             @unique
+  name       String
+  role       String
+  shift      String
+  status     String
+  createdAt  DateTime           @default(now())
+  updatedAt  DateTime           @updatedAt
+  attendance AttendanceRecord[]
+
+  @@index([role])
+}
+
+model LaundryOrder {
+  id            String          @id @default(cuid())
+  invoiceNo     String          @unique
+  customerId    String?
+  customer      Customer?       @relation(fields: [customerId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  customerName  String
+  createdAt     DateTime        @default(now())
+  dueDate       DateTime
+  cashier       String
+  status        String          @default("Received")
+  paymentStatus String          @default("Unpaid")
+  notes         String          @default("")
+  amountPaid    Int             @default(0)
+  totalAmount   Int             @default(0)
+  totalWeight   Float           @default(0)
+  updatedAt     DateTime        @updatedAt
+  items         OrderItem[]
+  payments      PaymentRecord[]
+
+  @@index([createdAt])
+  @@index([status])
+  @@index([paymentStatus])
+  @@index([customerName])
+}
+
+model OrderItem {
+  id                String        @id @default(cuid())
+  orderId           String
+  order             LaundryOrder  @relation(fields: [orderId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  productId         String?
+  product           Product?      @relation(fields: [productId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  name              String
+  quantity          Float
+  price             Int
+  subtotal          Int
+  unitLabel         String
+  serviceId         String?
+  serviceLabel      String?
+  serviceMultiplier Float?
+
+  @@index([orderId])
+  @@index([productId])
+}
+
+model PaymentRecord {
+  id               String         @id @default(cuid())
+  orderId          String?
+  order            LaundryOrder?  @relation(fields: [orderId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  invoiceNo        String
+  customerName     String
+  amount           Int
+  date             DateTime       @default(now())
+  method           String
+  kind             String
+  status           String
+  cashier          String
+  remainingBalance Int            @default(0)
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+
+  @@index([date])
+  @@index([invoiceNo])
+  @@index([status])
+}
+
+model ExpenseRecord {
+  id        String          @id @default(cuid())
+  category  String
+  amount    Int
+  date      DateTime        @default(now())
+  note      String
+  createdBy String
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+
+  @@index([date])
+  @@index([category])
+}
+
+model AttendanceRecord {
+  id           String           @id @default(cuid())
+  userId       String?
+  user         AppUser?         @relation(fields: [userId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  employeeName String
+  role         String
+  date         DateTime
+  clockIn      DateTime
+  clockOut     DateTime?
+  photoLabel   String
+  status       String
+  location     String
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+
+  @@index([date])
+  @@index([userId])
+}

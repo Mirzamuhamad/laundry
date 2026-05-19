@@ -1,0 +1,17 @@
+<svg width="640" height="420" viewBox="0 0 640 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="640" height="420" rx="36" fill="url(#bg)"/>
+  <circle cx="114" cy="88" r="44" fill="#FFFFFF" fill-opacity="0.22"/>
+  <circle cx="526" cy="92" r="70" fill="#DEF0FF" fill-opacity="0.62"/>
+  <path d="M136 276C171.5 274.5 206.7 263.9 250 230C271.5 213.2 295.7 206.6 327 223L402 264C430.5 279.5 470.5 284.833 522 280V310H136V276Z" fill="#FFFFFF" fill-opacity="0.94"/>
+  <path d="M182 266C214.5 262.5 250 248 286 219C305.2 203.533 326.8 200.733 352 210.6L421 238.4C450 250.067 485 258.267 526 263V285C473.5 288.833 433.5 283.5 406 269L331 228C299.8 211.6 275.6 218.2 254 235C210.8 268.9 175.5 279.5 140 281V270.4C154.9 269.9 168.9 268.433 182 266Z" fill="#58A8F7"/>
+  <path d="M316 175L296 215" stroke="#1E66D0" stroke-width="12" stroke-linecap="round"/>
+  <path d="M342 184L322 224" stroke="#1E66D0" stroke-width="12" stroke-linecap="round"/>
+  <path d="M370 195L348 232" stroke="#1E66D0" stroke-width="12" stroke-linecap="round"/>
+  <text x="320" y="378" text-anchor="middle" fill="#11498F" font-family="Arial, sans-serif" font-size="34" font-weight="700">Shoe Care</text>
+  <defs>
+    <linearGradient id="bg" x1="34" y1="16" x2="594" y2="388" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EDF7FF"/>
+      <stop offset="1" stop-color="#86BEFF"/>
+    </linearGradient>
+  </defs>
+</svg>
